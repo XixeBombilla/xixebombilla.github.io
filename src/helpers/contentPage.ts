@@ -136,11 +136,10 @@ const badgeGroups = [
     title: "Currently Exploring",
     badges: [
       { title: "AI" },
+      { title: "Agentic Workflows" },
       { title: "Remix", link: "https://remix.run/" },
-      { title: "Expo", link: "https://expo.dev/" },
       { title: "Python" },
       { title: "Claude", link: "https://claude.ai" },
-      { title: "Agentic Workflows" },
     ],
   },
 ];
