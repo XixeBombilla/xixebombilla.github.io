@@ -6,18 +6,11 @@ const contentAbout = [
 
 const contentAccordions = [
   {
-    title: "Staff Frontend Engineer @ Everyday Electric",
+    title: "Staff Frontend Engineer @ Everyday Electric (formerly Renew Home)",
     date: "Apr 2025 — Present",
     subtitle: "Full-time · North America · Remote",
-    content: `Building front-end experiences with <span class="font-bold">React.js</span> and <span class="font-bold">generative AI tools</span>.`,
-    badges: ["React.js", "Generative AI Tools"],
-  },
-  {
-    title: "Staff Frontend Engineer @ Renew Home",
-    date: "Apr 2025 — Oct 2026",
-    subtitle: "Full-time · California · Remote",
-    content: `Worked on the front-end development in <span class="font-bold">Remix, TypeScript, and modern JavaScript</span> — building accessible, high-performance UI for <span class="font-bold">energy management platforms</span> at scale.`,
-    badges: ["React.js", "Remix", "TypeScript", "JavaScript (ES6+)", "Front-end"],
+    content: `Working on the front-end development in <span class="font-bold">Remix, TypeScript, and modern JavaScript</span> — building accessible, high-performance UI for <span class="font-bold">energy management platforms</span> at scale.`,
+    badges: ["React.js", "Remix", "TypeScript", "JavaScript (ES6+)", "Front-end", "Generative AI Tools"],
   },
   {
     title: "Sr. Engineering Manager @ SmartBiz Loans",
