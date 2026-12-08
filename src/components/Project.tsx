@@ -80,7 +80,15 @@ const Project = ({
       </div>
 
       <div style={{ padding: "18px 18px 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "6px 10px",
+          }}
+        >
           <h3
             style={{
               fontFamily: "'Space Grotesk', system-ui, sans-serif",
@@ -88,6 +96,7 @@ const Project = ({
               fontWeight: 600,
               letterSpacing: "-0.01em",
               margin: 0,
+              minWidth: 0,
               color: "#16242e",
             }}
           >
@@ -102,6 +111,7 @@ const Project = ({
               padding: "2px 7px",
               borderRadius: 20,
               whiteSpace: "nowrap",
+              flexShrink: 0,
             }}
           >
             {status}

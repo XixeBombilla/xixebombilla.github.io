@@ -43,6 +43,10 @@ a { color: inherit; }
   #content { padding: 48px 32px !important; }
 }
 
+@media (max-width: 640px) {
+  #projects-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
 @theme {
   --color-electric: #c6e82e;
   --color-electric-highlight: #eef7c4;

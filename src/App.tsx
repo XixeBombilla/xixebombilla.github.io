@@ -243,7 +243,10 @@ function App(): JSX.Element {
           {/* 02 Projects */}
           <section aria-labelledby="proj-h" style={{ marginBottom: 96 }}>
             <SectionHeader num="02" title="Projects" id="proj-h" />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+            <div
+              id="projects-grid"
+              style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 20 }}
+            >
               {contentProjects.map((p) => (
                 <Project key={p.title} {...p} />
               ))}
