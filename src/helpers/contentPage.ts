@@ -163,7 +163,7 @@ const contentProjects = [
   },
   {
     title: "nib aistudio",
-    description: "My AI storytelling studio for writing, generating and editing vertical mini-drama series.",
+    description: "My AI studio for writing, generating and editing video, from short clips to full series.",
     image: "nib.webp",
     status: "Personal use",
     tint: "#f2f1ee",
