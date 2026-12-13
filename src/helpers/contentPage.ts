@@ -146,12 +146,12 @@ const badgeGroups = [
 
 const contentProjects = [
   {
-    title: "Kapell Labs",
-    description: "An agentic workflow that helps you create beautiful digital products.",
-    image: "kapell.webp",
+    title: "Chock",
+    description: "An iOS app that keeps your parking meter time on your Lock Screen and Dynamic Island.",
+    image: "chock.webp",
     status: "In Progress",
-    tint: "#141414",
-    badges: ["Claude", "AI"],
+    tint: "#101216",
+    badges: ["Swift", "SwiftUI", "ActivityKit", "StoreKit"],
   },
   {
     title: "Dissolve",
@@ -162,13 +162,12 @@ const contentProjects = [
     badges: ["Expo", "React Native", "TypeScript"],
   },
   {
-    title: "The Hue Creatures Club",
-    description: "A metaverse and unique NFT creatures community.",
-    image: "hue.webp",
-    status: "In Progress",
-    tint: "#7fb5a8",
-    badges: ["Web3", "React", "TypeScript", "Express", "Colyseus"],
-
+    title: "nib aistudio",
+    description: "My AI storytelling studio for writing, generating and editing vertical mini-drama series.",
+    image: "nib.webp",
+    status: "Personal use",
+    tint: "#f2f1ee",
+    badges: ["Claude", "Agentic Workflows", "React", "AI Video"],
   },
   {
     title: "A11yEclipse",

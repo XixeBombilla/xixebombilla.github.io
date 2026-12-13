@@ -1,7 +1,7 @@
 import { JSX } from "react";
 
 interface ProjectProps {
-  image: string;
+  image?: string;
   title: string;
   description: string;
   badges: string[];
@@ -11,7 +11,11 @@ interface ProjectProps {
 }
 
 const statusColor = (s: string) =>
-  s === "Published" ? "#2f7d52" : s === "In Progress" ? "#b07d12" : "#8b9ba0";
+  s === "Published" || s === "Personal use"
+    ? "#2f7d52"
+    : s === "In Progress"
+      ? "#b07d12"
+      : "#8b9ba0";
 
 const Project = ({
   image,
@@ -56,7 +60,7 @@ const Project = ({
         aria-label={title}
         style={{
           aspectRatio: "16/9",
-          backgroundImage: `url(/images/${image})`,
+          backgroundImage: image ? `url(/images/${image})` : undefined,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundColor: tint,
