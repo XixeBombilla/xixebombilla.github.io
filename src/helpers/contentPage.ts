@@ -148,8 +148,9 @@ const contentProjects = [
   {
     title: "Chock",
     description: "An iOS app that keeps your parking meter time on your Lock Screen and Dynamic Island.",
+    image: "chock.webp",
     status: "In Progress",
-    tint: "#1c1c1e",
+    tint: "#101216",
     badges: ["Swift", "SwiftUI", "ActivityKit", "StoreKit"],
   },
   {
@@ -163,8 +164,9 @@ const contentProjects = [
   {
     title: "nib aistudio",
     description: "My AI storytelling studio for writing, generating and editing vertical mini-drama series.",
+    image: "nib.webp",
     status: "Personal use",
-    tint: "#141414",
+    tint: "#f2f1ee",
     badges: ["Claude", "Agentic Workflows", "React", "AI Video"],
   },
   {
