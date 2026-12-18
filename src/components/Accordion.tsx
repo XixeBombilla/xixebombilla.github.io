@@ -90,11 +90,10 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
         </span>
       </button>
 
-      {isOpen && (
-        <div style={{ padding: "0 22px 24px", maxWidth: "64ch" }}>
-          {children}
-        </div>
-      )}
+      {/* Always in the HTML (hidden when closed) so search engines can read it. */}
+      <div hidden={!isOpen} style={{ padding: "0 22px 24px", maxWidth: "64ch" }}>
+        {children}
+      </div>
     </div>
   );
 };
