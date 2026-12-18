@@ -33,7 +33,7 @@ const Experiences = (): JSX.Element => {
           href="/files/resume_gize.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Gize's Resume"
+          aria-label="My résumé (PDF)"
           style={{ color: "#16242e", textDecoration: "none", borderBottom: "2px solid #c6e82e" }}
         >
           My résumé

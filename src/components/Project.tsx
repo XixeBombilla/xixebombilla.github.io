@@ -1,4 +1,4 @@
-import { JSX } from "react";
+import { CSSProperties, JSX } from "react";
 
 interface ProjectProps {
   image?: string;
@@ -14,8 +14,8 @@ const statusColor = (s: string) =>
   s === "Published" || s === "Personal use"
     ? "#2f7d52"
     : s === "In Progress"
-      ? "#b07d12"
-      : "#8b9ba0";
+      ? "#996d10"
+      : "#66787d";
 
 const Project = ({
   image,
@@ -26,51 +26,45 @@ const Project = ({
   link,
   tint = "#a8b0a0",
 }: ProjectProps): JSX.Element => {
-  return (
-    <a
-      href={link ?? "#"}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={title}
-      style={{
-        textDecoration: "none",
-        border: "1px solid #eceee8",
-        borderRadius: 16,
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        background: "#fff",
-        transition: "transform .18s, box-shadow .18s, border-color .18s",
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget as HTMLAnchorElement;
-        el.style.transform = "translateY(-3px)";
-        el.style.boxShadow = "0 14px 30px -16px rgba(22,36,46,0.28)";
-        el.style.borderColor = "#d7dad2";
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget as HTMLAnchorElement;
-        el.style.transform = "";
-        el.style.boxShadow = "";
-        el.style.borderColor = "#eceee8";
-      }}
-    >
+  const cardStyle: CSSProperties = {
+    textDecoration: "none",
+    border: "1px solid #eceee8",
+    borderRadius: 16,
+    overflow: "hidden",
+    display: "flex",
+    flexDirection: "column",
+    background: "#fff",
+    transition: "transform .18s, box-shadow .18s, border-color .18s",
+  };
+
+  const content = (
+    <>
       <div
-        role="img"
-        aria-label={title}
+        aria-hidden="true"
         style={{
+          position: "relative",
           aspectRatio: "16/9",
-          backgroundImage: image ? `url(/images/${image})` : undefined,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
           backgroundColor: tint,
           display: "flex",
           alignItems: "flex-end",
           padding: 14,
         }}
       >
+        {image && (
+          // A real <img> (not a CSS background) so offscreen covers load lazily.
+          <img
+            src={`/images/${image}`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width={1280}
+            height={720}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        )}
         <span
           style={{
+            position: "relative",
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: 11,
             color: "#16242e",
@@ -144,6 +138,32 @@ const Project = ({
           ))}
         </div>
       </div>
+    </>
+  );
+
+  // Only cards with a link are links; the rest are plain cards (no "#" link, no hover lift).
+  if (!link) return <div style={cardStyle}>{content}</div>;
+
+  return (
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={cardStyle}
+      onMouseEnter={(e) => {
+        const el = e.currentTarget;
+        el.style.transform = "translateY(-3px)";
+        el.style.boxShadow = "0 14px 30px -16px rgba(22,36,46,0.28)";
+        el.style.borderColor = "#d7dad2";
+      }}
+      onMouseLeave={(e) => {
+        const el = e.currentTarget;
+        el.style.transform = "";
+        el.style.boxShadow = "";
+        el.style.borderColor = "#eceee8";
+      }}
+    >
+      {content}
     </a>
   );
 };

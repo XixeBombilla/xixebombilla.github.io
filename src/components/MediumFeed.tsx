@@ -27,7 +27,7 @@ const MediumFeed = (): JSX.Element => {
   return (
     <section style={{ marginBottom: 96 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 8 }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "#a8b0a0" }}>03</span>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "#6d7763" }}>03</span>
         <h2
           id="post-h"
           style={{
@@ -77,7 +77,7 @@ const MediumFeed = (): JSX.Element => {
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 12,
-                  color: "#a8b0a0",
+                  color: "#6d7763",
                   width: 28,
                   flexShrink: 0,
                 }}
