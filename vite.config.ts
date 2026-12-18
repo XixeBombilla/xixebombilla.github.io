@@ -44,7 +44,30 @@ function prerender(): Plugin {
   };
 }
 
+// Inlines the (small) CSS bundle into index.html, so the first paint does not
+// wait on a separate stylesheet request.
+function inlineCss(): Plugin {
+  return {
+    name: "inline-css",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_, bundle) {
+      const html = bundle["index.html"];
+      if (!html || html.type !== "asset") return;
+      let source = String(html.source);
+      for (const [name, chunk] of Object.entries(bundle)) {
+        if (chunk.type !== "asset" || !name.endsWith(".css")) continue;
+        const tag = new RegExp(`<link rel="stylesheet"[^>]*href="/${name}"[^>]*>`);
+        if (!tag.test(source)) continue;
+        source = source.replace(tag, () => `<style>${String(chunk.source)}</style>`);
+        delete bundle[name];
+      }
+      html.source = source;
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), MillionLint.vite(), prerender()],
+  plugins: [react(), tailwindcss(), MillionLint.vite(), prerender(), inlineCss()],
 });

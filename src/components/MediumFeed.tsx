@@ -1,4 +1,4 @@
-import { JSX, useEffect, useState } from "react";
+import { JSX, useEffect, useRef, useState } from "react";
 
 interface ArticleProps {
   guid: string;
@@ -8,8 +8,33 @@ interface ArticleProps {
 
 const MediumFeed = (): JSX.Element => {
   const [articles, setArticles] = useState<ArticleProps[]>([]);
+  const [near, setNear] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  // Wait until the section is within ~800px of the viewport, so the third-party
+  // feed request stays out of the initial page load.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || near) return;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
+    if (!near) return;
     fetch(
       "https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@gize.bonilla"
     )
@@ -20,9 +45,9 @@ const MediumFeed = (): JSX.Element => {
         }
       })
       .catch((err) => console.error("Error fetching Medium articles:", err));
-  }, []);
+  }, [near]);
 
-  if (!articles.length) return <></>;
+  if (!articles.length) return <div ref={sentinel} aria-hidden="true" />;
 
   return (
     <section style={{ marginBottom: 96 }}>
