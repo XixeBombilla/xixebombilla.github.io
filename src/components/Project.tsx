@@ -8,6 +8,8 @@ interface ProjectProps {
   status: string;
   link?: string;
   tint?: string;
+  /** Set when the cover also exists as "<name>-640.webp", so small cards get the smaller file. */
+  hasSmallImage?: boolean;
 }
 
 const statusColor = (s: string) =>
@@ -25,6 +27,7 @@ const Project = ({
   status,
   link,
   tint = "#a8b0a0",
+  hasSmallImage = false,
 }: ProjectProps): JSX.Element => {
   const cardStyle: CSSProperties = {
     textDecoration: "none",
@@ -54,6 +57,12 @@ const Project = ({
           // A real <img> (not a CSS background) so offscreen covers load lazily.
           <img
             src={`/images/${image}`}
+            srcSet={
+              hasSmallImage
+                ? `/images/${image.replace(/\.webp$/, "-640.webp")} 640w, /images/${image} 1280w`
+                : undefined
+            }
+            sizes={hasSmallImage ? "(max-width: 640px) calc(100vw - 48px), 500px" : undefined}
             alt=""
             loading="lazy"
             decoding="async"
