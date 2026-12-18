@@ -146,12 +146,12 @@ const badgeGroups = [
 
 const contentProjects = [
   {
-    title: "Chock",
-    description: "An iOS app that keeps your parking meter time on your Lock Screen and Dynamic Island.",
-    image: "chock.webp",
+    title: "Farly",
+    description: "An iOS break timer that reminds you to look far every 20 minutes, from your Lock Screen and Dynamic Island.",
+    image: "farly.webp",
     status: "In Progress",
-    tint: "#101216",
-    badges: ["Swift", "SwiftUI", "ActivityKit", "StoreKit"],
+    tint: "#151619",
+    badges: ["Swift", "SwiftUI", "ActivityKit", "App Intents"],
   },
   {
     title: "Dissolve",
@@ -162,12 +162,13 @@ const contentProjects = [
     badges: ["Expo", "React Native", "TypeScript"],
   },
   {
-    title: "nib aistudio",
-    description: "My AI studio for writing, generating and editing video, from short clips to full series.",
-    image: "nib.webp",
-    status: "Personal use",
-    tint: "#f2f1ee",
-    badges: ["Claude", "Agentic Workflows", "React", "AI Video"],
+    title: "Chock",
+    description: "An iOS app that keeps your parking meter time on your Lock Screen and Dynamic Island.",
+    image: "chock.webp",
+    status: "Published",
+    tint: "#101216",
+    badges: ["Swift", "SwiftUI", "ActivityKit", "StoreKit"],
+    link: "https://apps.apple.com/app/id6843404076",
   },
   {
     title: "A11yEclipse",
@@ -186,6 +187,14 @@ const contentProjects = [
     tint: "#5566e8",
     badges: ["NPM", "JS"],
     link: "https://www.npmjs.com/package/autojsdoc",
+  },
+  {
+    title: "nib aistudio",
+    description: "My AI studio for writing, generating and editing video, from short clips to full series.",
+    image: "nib.webp",
+    status: "Personal use",
+    tint: "#f2f1ee",
+    badges: ["Claude", "Agentic Workflows", "React", "AI Video"],
   },
 ];
 

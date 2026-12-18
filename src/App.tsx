@@ -9,7 +9,7 @@ import { sanitizeText } from "./helpers/sanitizeText";
 
 const SectionHeader = ({ num, title, id }: { num: string; title: string; id: string }): JSX.Element => (
   <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 36 }}>
-    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "#a8b0a0" }}>{num}</span>
+    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "#6d7763" }}>{num}</span>
     <h2
       id={id}
       style={{
@@ -212,7 +212,7 @@ function App(): JSX.Element {
                 fontWeight: 500,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#a8b0a0",
+                color: "#6d7763",
                 margin: "0 0 22px",
               }}
             >

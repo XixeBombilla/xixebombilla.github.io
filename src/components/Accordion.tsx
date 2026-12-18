@@ -57,7 +57,7 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
                 fontFamily: "'JetBrains Mono', monospace",
                 fontStyle: "italic",
                 fontSize: 12,
-                color: "#8b9ba0",
+                color: "#66787d",
                 marginTop: 3,
               }}
             >
