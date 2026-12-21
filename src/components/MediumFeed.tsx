@@ -52,7 +52,7 @@ const MediumFeed = (): JSX.Element => {
   return (
     <section style={{ marginBottom: 96 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 8 }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "#6d7763" }}>03</span>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "var(--label)" }}>03</span>
         <h2
           id="post-h"
           style={{
@@ -62,7 +62,7 @@ const MediumFeed = (): JSX.Element => {
             margin: 0,
             position: "relative",
             paddingBottom: 8,
-            color: "#16242e",
+            color: "var(--ink)",
           }}
         >
           Writing
@@ -75,7 +75,7 @@ const MediumFeed = (): JSX.Element => {
 
       <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
         {articles.map(({ guid, link, title }: ArticleProps, i) => (
-          <li key={guid} style={{ borderBottom: "1px solid #eceee8" }}>
+          <li key={guid} style={{ borderBottom: "1px solid var(--line)" }}>
             <a
               href={link}
               target="_blank"
@@ -90,7 +90,7 @@ const MediumFeed = (): JSX.Element => {
                 transition: "background .16s, padding-left .16s",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "#f8faf2";
+                (e.currentTarget as HTMLAnchorElement).style.background = "var(--hover)";
                 (e.currentTarget as HTMLAnchorElement).style.paddingLeft = "14px";
               }}
               onMouseLeave={(e) => {
@@ -102,14 +102,14 @@ const MediumFeed = (): JSX.Element => {
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 12,
-                  color: "#6d7763",
+                  color: "var(--label)",
                   width: 28,
                   flexShrink: 0,
                 }}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span style={{ flex: 1, fontSize: 16, fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em", color: "#16242e" }}>
+              <span style={{ flex: 1, fontSize: 16, fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em", color: "var(--ink)" }}>
                 {title}
               </span>
               <span aria-hidden="true" style={{ color: "#c6e82e", fontSize: 16 }}>↗</span>

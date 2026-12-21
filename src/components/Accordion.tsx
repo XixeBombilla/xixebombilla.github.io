@@ -17,10 +17,10 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
   return (
     <div
       style={{
-        border: "1px solid #eceee8",
+        border: "1px solid var(--line)",
         borderRadius: 14,
         overflow: "hidden",
-        background: isOpen ? "#fbfcf6" : "#fff",
+        background: isOpen ? "var(--open)" : "var(--bg)",
         marginBottom: 12,
         transition: "background .2s",
       }}
@@ -40,14 +40,14 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
           gap: 18,
           padding: "20px 22px",
           fontFamily: "'Space Grotesk', system-ui, sans-serif",
-          color: "#16242e",
+          color: "var(--ink)",
         }}
       >
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: "block", fontSize: 17, fontWeight: 600, letterSpacing: "-0.01em" }}>
             {role}
             {company && (
-              <span style={{ color: "#5d6b72", fontWeight: 400 }}> @ {company}</span>
+              <span style={{ color: "var(--muted)", fontWeight: 400 }}> @ {company}</span>
             )}
           </span>
           {subtitle && (
@@ -57,7 +57,7 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
                 fontFamily: "'JetBrains Mono', monospace",
                 fontStyle: "italic",
                 fontSize: 12,
-                color: "#66787d",
+                color: "var(--note)",
                 marginTop: 3,
               }}
             >
@@ -69,7 +69,7 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
           style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: 12.5,
-            color: "#5d6b72",
+            color: "var(--muted)",
             whiteSpace: "nowrap",
           }}
         >
@@ -80,7 +80,7 @@ const Accordion = ({ title, children, date, subtitle = "" }: AccordionProps): JS
           style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: 20,
-            color: "#16242e",
+            color: "var(--ink)",
             width: 18,
             textAlign: "center",
             lineHeight: 1,

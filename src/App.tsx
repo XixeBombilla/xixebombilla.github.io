@@ -7,9 +7,19 @@ import Footer from "./components/Footer";
 import { badgeGroups, contentAbout, contentProjects, contentPlaces } from "./helpers/contentPage";
 import { sanitizeText } from "./helpers/sanitizeText";
 
-const SectionHeader = ({ num, title, id }: { num: string; title: string; id: string }): JSX.Element => (
-  <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 36 }}>
-    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "#6d7763" }}>{num}</span>
+const SectionHeader = ({
+  num,
+  title,
+  id,
+  aside,
+}: {
+  num: string;
+  title: string;
+  id: string;
+  aside?: JSX.Element;
+}): JSX.Element => (
+  <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 14, marginBottom: 36 }}>
+    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "var(--label)" }}>{num}</span>
     <h2
       id={id}
       style={{
@@ -19,7 +29,7 @@ const SectionHeader = ({ num, title, id }: { num: string; title: string; id: str
         margin: 0,
         position: "relative",
         paddingBottom: 8,
-        color: "#16242e",
+        color: "var(--ink)",
       }}
     >
       {title}
@@ -28,6 +38,7 @@ const SectionHeader = ({ num, title, id }: { num: string; title: string; id: str
         style={{ position: "absolute", left: 0, bottom: 0, width: 46, height: 4, background: "#c6e82e", borderRadius: 2 }}
       />
     </h2>
+    {aside && <div style={{ marginLeft: "auto" }}>{aside}</div>}
   </div>
 );
 
@@ -42,8 +53,8 @@ function App(): JSX.Element {
           top: 16,
           left: 16,
           zIndex: 100,
-          background: "#16242e",
-          color: "#fff",
+          background: "var(--ink)",
+          color: "var(--bg)",
           padding: "10px 16px",
           borderRadius: 7,
           fontFamily: "'JetBrains Mono', monospace",
@@ -77,7 +88,7 @@ function App(): JSX.Element {
             alignSelf: "start",
             height: "100vh",
             overflow: "auto",
-            borderRight: "1px solid #eceee8",
+            borderRight: "1px solid var(--line)",
             padding: "72px 48px 56px",
             display: "flex",
             flexDirection: "column",
@@ -90,7 +101,7 @@ function App(): JSX.Element {
               lineHeight: 0.98,
               letterSpacing: "-0.03em",
               margin: 0,
-              color: "#16242e",
+              color: "var(--ink)",
             }}
           >
             Hello, I'm Gize
@@ -102,7 +113,7 @@ function App(): JSX.Element {
               fontFamily: "'JetBrains Mono', monospace",
               fontStyle: "italic",
               fontSize: 14,
-              color: "#5d6b72",
+              color: "var(--muted)",
               marginTop: 14,
               marginBottom: 0,
             }}
@@ -115,16 +126,33 @@ function App(): JSX.Element {
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: 13.5,
               lineHeight: 1.6,
-              color: "#16242e",
+              color: "var(--ink)",
               marginTop: 22,
               marginBottom: 0,
               maxWidth: "32ch",
             }}
           >
             Crafting experiences that bring{" "}
-            <span style={{ background: "#eef7c4", padding: "1px 4px", borderRadius: 3 }}>
+            <span style={{ background: "var(--hl)", padding: "1px 4px", borderRadius: 3 }}>
               ideas to life
             </span>.
+          </p>
+
+          <p
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: 13,
+              lineHeight: 1.6,
+              color: "var(--muted)",
+              marginTop: 16,
+              marginBottom: 0,
+              maxWidth: "32ch",
+            }}
+          >
+            Now building one-job apps at{" "}
+            <a href="https://guyzehub.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink)", fontWeight: 500, textDecoration: "none", borderBottom: "2px solid var(--lime)", paddingBottom: 1 }}>
+              Guyze HQ<span aria-hidden="true" style={{ fontSize: 10 }}> ↗</span>
+            </a>
           </p>
 
           <div style={{ marginTop: 26 }}>
@@ -141,7 +169,7 @@ function App(): JSX.Element {
                     fontWeight: 500,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
-                    color: "#16242e",
+                    color: "var(--ink)",
                     margin: "0 0 12px",
                   }}
                 >
@@ -169,7 +197,7 @@ function App(): JSX.Element {
                   fontWeight: 500,
                   lineHeight: 1.15,
                   letterSpacing: "-0.02em",
-                  color: "#16242e",
+                  color: "var(--ink)",
                 }}
               >
                 Let's connect—<br />send me an email.
@@ -185,7 +213,7 @@ function App(): JSX.Element {
                   height: 42,
                   borderRadius: 10,
                   background: "#c6e82e",
-                  color: "#16242e",
+                  color: "var(--on-lime)",
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 13,
                   fontWeight: 500,
@@ -212,7 +240,7 @@ function App(): JSX.Element {
                 fontWeight: 500,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#6d7763",
+                color: "var(--label)",
                 margin: "0 0 22px",
               }}
             >
@@ -225,7 +253,7 @@ function App(): JSX.Element {
                   fontSize: i === 2 ? 14 : 19,
                   lineHeight: i === 2 ? 1.6 : 1.62,
                   letterSpacing: "-0.01em",
-                  color: i === 0 ? "#16242e" : i === 1 ? "#3a474e" : "#5d6b72",
+                  color: i === 0 ? "var(--ink)" : i === 1 ? "var(--body)" : "var(--muted)",
                   fontFamily: i === 2 ? "'JetBrains Mono', monospace" : undefined,
                   margin: "0 0 18px",
                 }}
@@ -242,7 +270,28 @@ function App(): JSX.Element {
 
           {/* 02 Projects */}
           <section aria-labelledby="proj-h" style={{ marginBottom: 96 }}>
-            <SectionHeader num="02" title="Projects" id="proj-h" />
+            <SectionHeader
+              num="02"
+              title="Projects"
+              id="proj-h"
+              aside={
+                <a
+                  href="https://guyzehub.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: 13,
+                    color: "var(--ink)",
+                    textDecoration: "none",
+                    borderBottom: "2px solid var(--lime)",
+                    paddingBottom: 1,
+                  }}
+                >
+                  All apps at guyzehub.com<span aria-hidden="true" style={{ fontSize: 10 }}> ↗</span>
+                </a>
+              }
+            />
             <div
               id="projects-grid"
               style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 20 }}
@@ -277,14 +326,14 @@ function App(): JSX.Element {
                       transition: "background .16s",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLAnchorElement).style.background = "#f8faf2";
+                      (e.currentTarget as HTMLAnchorElement).style.background = "var(--hover)";
                     }}
                     onMouseLeave={(e) => {
                       (e.currentTarget as HTMLAnchorElement).style.background = "";
                     }}
                   >
-                    <span style={{ flex: 1, fontSize: 15, color: "#16242e" }}>{label}</span>
-                    <span style={{ fontSize: 12, color: "#5d6b72" }}>{kind}</span>
+                    <span style={{ flex: 1, fontSize: 15, color: "var(--ink)" }}>{label}</span>
+                    <span style={{ fontSize: 12, color: "var(--muted)" }}>{kind}</span>
                     <span aria-hidden="true" style={{ color: "#c6e82e" }}>↗</span>
                   </a>
                 </li>

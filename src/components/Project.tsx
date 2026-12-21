@@ -14,10 +14,10 @@ interface ProjectProps {
 
 const statusColor = (s: string) =>
   s === "Published" || s === "Personal use"
-    ? "#2f7d52"
+    ? "var(--ok)"
     : s === "In Progress"
-      ? "#996d10"
-      : "#66787d";
+      ? "var(--warn)"
+      : "var(--note)";
 
 const Project = ({
   image,
@@ -31,12 +31,12 @@ const Project = ({
 }: ProjectProps): JSX.Element => {
   const cardStyle: CSSProperties = {
     textDecoration: "none",
-    border: "1px solid #eceee8",
+    border: "1px solid var(--line)",
     borderRadius: 16,
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
-    background: "#fff",
+    background: "var(--bg)",
     transition: "transform .18s, box-shadow .18s, border-color .18s",
   };
 
@@ -76,7 +76,7 @@ const Project = ({
             position: "relative",
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: 11,
-            color: "#16242e",
+            color: "var(--on-lime)",
             background: "rgba(255,255,255,0.82)",
             padding: "3px 8px",
             borderRadius: 5,
@@ -104,7 +104,7 @@ const Project = ({
               letterSpacing: "-0.01em",
               margin: 0,
               minWidth: 0,
-              color: "#16242e",
+              color: "var(--ink)",
             }}
           >
             {title}
@@ -125,7 +125,7 @@ const Project = ({
           </span>
         </div>
 
-        <p style={{ fontSize: 14, lineHeight: 1.55, color: "#5d6b72", margin: "9px 0 0" }}>
+        <p style={{ fontSize: 14, lineHeight: 1.55, color: "var(--muted)", margin: "9px 0 0" }}>
           {description}
         </p>
 
@@ -136,8 +136,8 @@ const Project = ({
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: 11,
-                color: "#5d6b72",
-                background: "#f4f6ef",
+                color: "var(--muted)",
+                background: "var(--chip)",
                 padding: "3px 8px",
                 borderRadius: 5,
               }}
@@ -162,14 +162,14 @@ const Project = ({
       onMouseEnter={(e) => {
         const el = e.currentTarget;
         el.style.transform = "translateY(-3px)";
-        el.style.boxShadow = "0 14px 30px -16px rgba(22,36,46,0.28)";
-        el.style.borderColor = "#d7dad2";
+        el.style.boxShadow = "0 14px 30px -16px var(--shadow)";
+        el.style.borderColor = "var(--line-strong)";
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget;
         el.style.transform = "";
         el.style.boxShadow = "";
-        el.style.borderColor = "#eceee8";
+        el.style.borderColor = "var(--line)";
       }}
     >
       {content}
