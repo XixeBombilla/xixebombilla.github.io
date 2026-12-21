@@ -1,22 +1,67 @@
 @import "tailwindcss";
 
+/* Theme colours. Light by default; dark follows the visitor's system setting. */
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --ink: #16242e;
+  --body: #3a474e;
+  --muted: #5d6b72;
+  --label: #6d7763;
+  --note: #66787d;
+  --line: #eceee8;
+  --line-strong: #d7dad2;
+  --chip: #f4f6ef;
+  --hover: #f8faf2;
+  --open: #fbfcf6;
+  --hl: #eef7c4;
+  --ok: #2f7d52;
+  --warn: #996d10;
+  --lime: #c6e82e;
+  --on-lime: #16242e; /* text on lime and light pills, same in both themes */
+  --shadow: rgba(22, 36, 46, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1519;
+    --ink: #eef1ea;
+    --body: #c3ccd0;
+    --muted: #9aa7ad;
+    --label: #8a9584;
+    --note: #8b9ba0;
+    --line: #25313a;
+    --line-strong: #34424b;
+    --chip: #1b262d;
+    --hover: #162027;
+    --open: #131c21;
+    --hl: #2c3a12;
+    --ok: #5fc38a;
+    --warn: #e0b04a;
+    --shadow: rgba(0, 0, 0, 0.5);
+  }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   padding: 0;
-  background: #fff;
-  color: #16242e;
+  background: var(--bg);
+  color: var(--ink);
   font-family: 'Space Grotesk', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #c6e82e; color: #16242e; }
-a { color: inherit; }
+::selection { background: var(--lime); color: var(--on-lime); }
+/* In the base layer so utility classes (e.g. dark text on lime chips) can override it. */
+@layer base {
+  a { color: inherit; }
+}
 
 :focus-visible {
-  outline: 2.5px solid #16242e;
+  outline: 2.5px solid var(--ink);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -37,7 +82,7 @@ a { color: inherit; }
     position: static !important;
     order: -1;
     border-right: none !important;
-    border-bottom: 1px solid #eceee8;
+    border-bottom: 1px solid var(--line);
     height: auto !important;
   }
   #content { padding: 48px 32px !important; }

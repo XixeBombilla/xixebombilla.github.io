@@ -1,5 +1,5 @@
 const contentAbout = [
-  "I build <strong style='font-weight:600'>user experiences that feel effortless</strong> — intuitive, fast, and beautifully crafted. With <span style='background:#eef7c4;padding:1px 5px;border-radius:3px'>10+ years</span> in software, I specialize in <strong style='font-weight:600'>full-stack development</strong> with a strong focus on the front end.",
+  "I build <strong style='font-weight:600'>user experiences that feel effortless</strong> — intuitive, fast, and beautifully crafted. With <span style='background:var(--hl);padding:1px 5px;border-radius:3px'>10+ years</span> in software, I specialize in <strong style='font-weight:600'>full-stack development</strong> with a strong focus on the front end.",
   "I've shipped high-traffic platforms and customer portals across <strong style='font-weight:600'>Fintech, E-commerce, Healthcare, and Energy</strong>, and I care deeply about <strong style='font-weight:600'>performance, accessibility, and mentoring</strong> — bridging the gap between design and engineering so the result is both polished and robust.",
   "When I'm not coding: new tools, video games, family — and perfecting my coffee ritual. I take coffee seriously.",
 ];
@@ -163,7 +163,7 @@ const contentProjects = [
     status: "Published",
     tint: "#101216",
     badges: ["Swift", "SwiftUI", "ActivityKit", "StoreKit"],
-    link: "https://apps.apple.com/app/id6843404076",
+    link: "https://chock.guyzehub.com",
   },
   {
     title: "A11yEclipse",
@@ -195,6 +195,16 @@ const contentProjects = [
 ];
 
 const contentPlaces = [
+  {
+    label: "Guyze HQ",
+    kind: "Studio",
+    href: "https://guyzehub.com",
+  },
+  {
+    label: "Slow Pull Coffee",
+    kind: "Coffee series",
+    href: "https://slowpull.guyzehub.com",
+  },
   {
     label: "La Previa, JSConf Chile",
     kind: "Talk",

@@ -10,7 +10,7 @@ const Experiences = (): JSX.Element => {
       {contentAccordions.map(({ title, date, content, badges, subtitle }) => (
         <Accordion key={title} title={title} date={date} subtitle={subtitle}>
           <p
-            style={{ fontSize: 15, lineHeight: 1.66, color: "#3a474e", margin: "0 0 16px" }}
+            style={{ fontSize: 15, lineHeight: 1.66, color: "var(--body)", margin: "0 0 16px" }}
             dangerouslySetInnerHTML={{ __html: sanitizeText(content) }}
           />
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -25,7 +25,7 @@ const Experiences = (): JSX.Element => {
           fontFamily: "'JetBrains Mono', monospace",
           fontStyle: "italic",
           fontSize: 13,
-          color: "#5d6b72",
+          color: "var(--muted)",
           margin: "22px 2px 0",
         }}
       >
@@ -34,7 +34,7 @@ const Experiences = (): JSX.Element => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="My résumé (PDF)"
-          style={{ color: "#16242e", textDecoration: "none", borderBottom: "2px solid #c6e82e" }}
+          style={{ color: "var(--ink)", textDecoration: "none", borderBottom: "2px solid #c6e82e" }}
         >
           My résumé
         </a>{" "}
