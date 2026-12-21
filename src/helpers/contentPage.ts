@@ -192,6 +192,16 @@ const contentProjects = [
     tint: "#f2f1ee",
     badges: ["Claude", "Agentic Workflows", "React", "AI Video"],
   },
+  {
+    title: "Slow Pull",
+    description: "A short-video series where I learn espresso at home, one calm lesson a day. Made in nib aistudio.",
+    image: "slowpull.webp",
+    hasSmallImage: true,
+    status: "Personal use",
+    tint: "#f3ebdf",
+    badges: ["AI Video", "Brand Design", "Watercolor"],
+    link: "https://slowpull.guyzehub.com",
+  },
 ];
 
 const contentPlaces = [
