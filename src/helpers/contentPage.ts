@@ -167,7 +167,7 @@ const contentProjects = [
   },
   {
     title: "A11yEclipse",
-    description: "A sleek and accessible dark theme for VSCode.",
+    description: "Four calm color themes for VS Code: Dark, Light, High Contrast and Colorblind.",
     image: "a11y.webp",
     status: "Published",
     tint: "#f3c13a",
