@@ -176,10 +176,10 @@ const contentProjects = [
   },
   {
     title: "AutoJSDoc CLI",
-    description: "CLI tool to automatically generate JSDoc comments.",
+    description: "A command line tool and GitHub Action that add missing JSDoc comments to JavaScript and TypeScript.",
     image: "autojsdoc.webp",
     status: "Published",
-    tint: "#5566e8",
+    tint: "#5271ff",
     badges: ["NPM", "JS"],
     link: "https://www.npmjs.com/package/autojsdoc",
   },
