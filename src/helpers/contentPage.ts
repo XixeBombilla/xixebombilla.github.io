@@ -181,7 +181,10 @@ const contentProjects = [
     status: "Published",
     tint: "#5271ff",
     badges: ["NPM", "JS"],
-    link: "https://www.npmjs.com/package/autojsdoc",
+    links: [
+      { label: "npm", href: "https://www.npmjs.com/package/autojsdoc" },
+      { label: "GitHub Marketplace", href: "https://github.com/marketplace/actions/autojsdoc" },
+    ],
   },
   {
     title: "nib aistudio",

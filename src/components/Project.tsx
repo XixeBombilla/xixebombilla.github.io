@@ -7,6 +7,8 @@ interface ProjectProps {
   badges: string[];
   status: string;
   link?: string;
+  /** Several destinations: the card stays plain and lists these links instead (links can't nest). */
+  links?: { label: string; href: string }[];
   tint?: string;
   /** Set when the cover also exists as "<name>-640.webp", so small cards get the smaller file. */
   hasSmallImage?: boolean;
@@ -26,6 +28,7 @@ const Project = ({
   badges,
   status,
   link,
+  links,
   tint = "#a8b0a0",
   hasSmallImage = false,
 }: ProjectProps): JSX.Element => {
@@ -146,12 +149,40 @@ const Project = ({
             </span>
           ))}
         </div>
+
+        {links && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px", marginTop: 14 }}>
+            {links.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: 24,
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: 12,
+                  color: "var(--ink)",
+                  textDecoration: "none",
+                }}
+              >
+                <span style={{ borderBottom: "2px solid var(--lime)", paddingBottom: 1 }}>
+                  {label}
+                  <span className="sr-only"> ({title})</span>
+                  <span aria-hidden="true" style={{ fontSize: 10 }}> ↗</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </>
   );
 
-  // Only cards with a link are links; the rest are plain cards (no "#" link, no hover lift).
-  if (!link) return <div style={cardStyle}>{content}</div>;
+  // Only cards with a single link are links; the rest are plain cards (no "#" link, no hover lift).
+  if (!link || links) return <div style={cardStyle}>{content}</div>;
 
   return (
     <a
