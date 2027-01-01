@@ -163,7 +163,7 @@ const contentProjects = [
     status: "Published",
     tint: "#101216",
     badges: ["Swift", "SwiftUI", "ActivityKit", "StoreKit"],
-    link: "https://chock.guyzehub.com",
+    links: [{ label: "Website", href: "https://chock.guyzehub.com" }],
   },
   {
     title: "A11yEclipse",
@@ -172,7 +172,7 @@ const contentProjects = [
     status: "Published",
     tint: "#f3c13a",
     badges: ["Yeoman", "VSCode"],
-    link: "https://marketplace.visualstudio.com/items?itemName=GizeBonilla.a11yeclipse",
+    links: [{ label: "VS Code Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=GizeBonilla.a11yeclipse" }],
   },
   {
     title: "AutoJSDoc CLI",
@@ -203,7 +203,7 @@ const contentProjects = [
     status: "Personal use",
     tint: "#f3ebdf",
     badges: ["AI Video", "Brand Design", "Watercolor"],
-    link: "https://slowpull.guyzehub.com",
+    links: [{ label: "Website", href: "https://slowpull.guyzehub.com" }],
   },
 ];
 

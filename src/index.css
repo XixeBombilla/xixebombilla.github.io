@@ -66,6 +66,37 @@ body {
   border-radius: 3px;
 }
 
+/* Project cards. Border, shadow, transform and link colours live here, not inline, so hover can override them. */
+.project-card {
+  border: 1px solid var(--line);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+
+.project-link { color: var(--ink); }
+.project-link-text {
+  border-bottom: 2px solid var(--lime);
+  padding-bottom: 1px;
+  transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.project-link:focus-visible .project-link-text {
+  background: var(--lime);
+  color: var(--on-lime);
+  box-shadow: -4px 0 var(--lime), 4px 0 var(--lime); /* side space without moving the text */
+}
+
+@media (hover: hover) {
+  .project-card-linked:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -16px var(--shadow);
+    border-color: var(--line-strong);
+  }
+  .project-link:hover .project-link-text {
+    background: var(--lime);
+    color: var(--on-lime);
+    box-shadow: -4px 0 var(--lime), 4px 0 var(--lime);
+  }
+}
+
 .skip:focus {
   transform: translateY(0) !important;
   opacity: 1 !important;
@@ -74,6 +105,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+  .project-card-linked:hover { transform: none; }
 }
 
 @media (max-width: 920px) {

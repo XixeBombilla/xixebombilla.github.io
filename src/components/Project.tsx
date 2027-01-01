@@ -6,8 +6,7 @@ interface ProjectProps {
   description: string;
   badges: string[];
   status: string;
-  link?: string;
-  /** Several destinations: the card stays plain and lists these links instead (links can't nest). */
+  /** Destinations, listed at the bottom of the card. Cards with links lift on hover. */
   links?: { label: string; href: string }[];
   tint?: string;
   /** Set when the cover also exists as "<name>-640.webp", so small cards get the smaller file. */
@@ -27,20 +26,16 @@ const Project = ({
   description,
   badges,
   status,
-  link,
   links,
   tint = "#a8b0a0",
   hasSmallImage = false,
 }: ProjectProps): JSX.Element => {
   const cardStyle: CSSProperties = {
-    textDecoration: "none",
-    border: "1px solid var(--line)",
     borderRadius: 16,
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
     background: "var(--bg)",
-    transition: "transform .18s, box-shadow .18s, border-color .18s",
   };
 
   const content = (
@@ -155,6 +150,7 @@ const Project = ({
             {links.map(({ label, href }) => (
               <a
                 key={href}
+                className="project-link"
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -164,11 +160,10 @@ const Project = ({
                   minHeight: 24,
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 12,
-                  color: "var(--ink)",
                   textDecoration: "none",
                 }}
               >
-                <span style={{ borderBottom: "2px solid var(--lime)", paddingBottom: 1 }}>
+                <span className="project-link-text">
                   {label}
                   <span className="sr-only"> ({title})</span>
                   <span aria-hidden="true" style={{ fontSize: 10 }}> ↗</span>
@@ -181,30 +176,10 @@ const Project = ({
     </>
   );
 
-  // Only cards with a single link are links; the rest are plain cards (no "#" link, no hover lift).
-  if (!link || links) return <div style={cardStyle}>{content}</div>;
-
   return (
-    <a
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={cardStyle}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget;
-        el.style.transform = "translateY(-3px)";
-        el.style.boxShadow = "0 14px 30px -16px var(--shadow)";
-        el.style.borderColor = "var(--line-strong)";
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget;
-        el.style.transform = "";
-        el.style.boxShadow = "";
-        el.style.borderColor = "var(--line)";
-      }}
-    >
+    <div className={links ? "project-card project-card-linked" : "project-card"} style={cardStyle}>
       {content}
-    </a>
+    </div>
   );
 };
 
